@@ -28,15 +28,15 @@ SENSORES = [
     ("lluvia_hoy", "Lluvia hoy", ("lluvia_hoy_mm",), MM, P, TOT, True),
     ("uv", "Índice UV", ("uv",), None, None, MED, True),
     ("tendencia", "Tendencia en 1 hora", ("tendencia_1h",), C, None, MED, True),
-    ("max_hoy", "Máxima hoy", ("max_hoy",), C, T, None, True),
-    ("min_hoy", "Mínima hoy", ("min_hoy",), C, T, None, True),
+    ("max_hoy", "Máxima medida hoy", ("max_hoy",), C, T, None, True),
+    ("min_hoy", "Mínima medida hoy", ("min_hoy",), C, T, None, True),
     ("max_manana", "Máxima mañana", ("manana", "max"), C, T, None, False),
     ("min_manana", "Mínima mañana", ("manana", "min"), C, T, None, False),
     ("lluvia_manana", "Lluvia mañana", ("manana", "mm"), MM, P, None, False),
     ("lluvia_pct_manana", "Probabilidad de lluvia mañana", ("manana", "lluvia_pct"), PERCENTAGE, None, None, False),
-    ("vikingo_max", "VIKINGO máxima", ("vikingo", "max"), C, T, None, False),
-    ("vikingo_min", "VIKINGO mínima", ("vikingo", "min"), C, T, None, False),
-    ("vikingo_pop", "VIKINGO probabilidad de lluvia", ("vikingo", "pop"), PERCENTAGE, None, None, False),
+    ("vikingo_max", "VIKINGO máxima prevista", ("vikingo", "max"), C, T, None, False),
+    ("vikingo_min", "VIKINGO mínima prevista", ("vikingo", "min"), C, T, None, False),
+    ("vikingo_pop", "VIKINGO probabilidad de lluvia prevista", ("vikingo", "pop"), PERCENTAGE, None, None, False),
 ]
 
 
@@ -53,6 +53,8 @@ class Sensor(Base, SensorEntity):
         self._attr_native_unit_of_measurement = unidad
         self._attr_device_class = clase
         self._attr_state_class = estado
+        if unidad in (C, KMH, MM):
+            self._attr_suggested_display_precision = 1
 
     @property
     def available(self):
@@ -61,6 +63,13 @@ class Sensor(Base, SensorEntity):
     @property
     def native_value(self):
         return valor(self.coordinator.data, self._ruta)
+
+    @property
+    def extra_state_attributes(self):
+        # VIKINGO es de «hoy» hasta las 17:30 y de «mañana» después: se dice en un atributo
+        if self._ruta[0] == "vikingo":
+            return {"dia": valor(self.coordinator.data, ("vikingo", "dia"))}
+        return None
 
 
 class UltimaLectura(Base, SensorEntity):

@@ -54,9 +54,9 @@ Todo cuelga de un único dispositivo, **MeteoCatoira**.
 | Lluvia hoy | mm | Se reinicia a medianoche; sirve para estadísticas |
 | Índice UV | | |
 | Tendencia en 1 hora | °C | Cuánto ha subido o bajado en la última hora |
-| Máxima y Mínima hoy | °C | |
+| Máxima y Mínima **medidas** hoy | °C | Lo que ha medido la estación desde la medianoche |
 | Máxima, Mínima, Lluvia y Probabilidad de lluvia **mañana** | °C, mm, % | Previsión combinada de varios modelos |
-| VIKINGO máxima, mínima y probabilidad de lluvia | °C, % | El modelo propio de MeteoCatoira |
+| VIKINGO máxima, mínima y probabilidad de lluvia **previstas** | °C, % | El modelo propio de MeteoCatoira. Es la previsión de hoy hasta las 17:30 y la de mañana después; el atributo `dia` dice cuál |
 | **Última lectura** | fecha y hora | Diagnóstico: cuándo midió la estación por última vez |
 
 ### Estado de la estación
@@ -121,8 +121,8 @@ cards:
 type: entities
 title: MeteoCatoira
 entities:
-  - sensor.meteocatoira_maxima_hoy
-  - sensor.meteocatoira_minima_hoy
+  - sensor.meteocatoira_maxima_medida_hoy
+  - sensor.meteocatoira_minima_medida_hoy
   - sensor.meteocatoira_lluvia_hoy
   - type: section
     label: Mañana
