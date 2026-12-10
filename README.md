@@ -65,13 +65,64 @@ Todo cuelga de un único dispositivo, **MeteoCatoira**.
 
 ### Webcam
 
-`image.meteocatoira_webcam` es la foto de la cámara de Catoira, la misma del widget de la web.
+`camera.meteocatoira_webcam` es la foto de la cámara de Catoira, la misma del widget de la web. Funciona en cualquier tarjeta de cámara.
 
 ---
 
 ## Tarjetas
 
 Usan solo tarjetas que ya trae Home Assistant. Pega el contenido en **Editar panel → Añadir tarjeta → Manual**.
+
+**Catoira ahora: la webcam con los datos encima**
+
+```yaml
+type: picture-elements
+camera_image: camera.meteocatoira_webcam
+camera_view: auto
+elements:
+  - type: state-label
+    entity: sensor.meteocatoira_temperatura
+    style:
+      top: 6%
+      left: 5%
+      transform: none
+      font-size: 44px
+      font-weight: 700
+      color: white
+      text-shadow: 0 2px 10px rgba(0,0,0,.8)
+  - type: state-label
+    entity: sensor.meteocatoira_sensacion_termica
+    prefix: "Sensación "
+    style:
+      top: 28%
+      left: 5%
+      transform: none
+      font-size: 14px
+      color: white
+      text-shadow: 0 1px 6px rgba(0,0,0,.9)
+  - type: state-label
+    entity: sensor.meteocatoira_viento
+    prefix: "Viento "
+    style:
+      bottom: 6%
+      left: 5%
+      transform: none
+      font-size: 15px
+      font-weight: 600
+      color: white
+      text-shadow: 0 1px 6px rgba(0,0,0,.9)
+  - type: state-label
+    entity: sensor.meteocatoira_lluvia_hoy
+    prefix: "Lluvia hoy "
+    style:
+      bottom: 6%
+      right: 5%
+      transform: none
+      font-size: 15px
+      font-weight: 600
+      color: white
+      text-shadow: 0 1px 6px rgba(0,0,0,.9)
+```
 
 **Tiempo, lo más simple**
 
@@ -83,17 +134,19 @@ show_current: true
 show_forecast: true
 ```
 
-**Webcam con datos encima**
+**Datos de un vistazo (tarjetas «tile»)**
 
 ```yaml
-type: picture-glance
-title: Catoira ahora
-entity: image.meteocatoira_webcam
-camera_image: image.meteocatoira_webcam
-entities:
-  - entity: sensor.meteocatoira_temperatura
-  - entity: sensor.meteocatoira_viento
-  - entity: sensor.meteocatoira_lluvia_hoy
+type: grid
+columns: 3
+square: false
+cards:
+  - {type: tile, entity: sensor.meteocatoira_temperatura, name: Temperatura, vertical: true}
+  - {type: tile, entity: sensor.meteocatoira_humedad, name: Humedad, vertical: true}
+  - {type: tile, entity: sensor.meteocatoira_viento, name: Viento, vertical: true}
+  - {type: tile, entity: sensor.meteocatoira_lluvia_hoy, name: Lluvia hoy, vertical: true}
+  - {type: tile, entity: sensor.meteocatoira_indice_uv, name: UV, vertical: true}
+  - {type: tile, entity: binary_sensor.meteocatoira_estacion_en_directo, name: Estación, vertical: true}
 ```
 
 **Temperatura y viento en medidores**
@@ -115,28 +168,7 @@ cards:
     needle: true
 ```
 
-**Hoy y mañana**
-
-```yaml
-type: entities
-title: MeteoCatoira
-entities:
-  - sensor.meteocatoira_maxima_medida_hoy
-  - sensor.meteocatoira_minima_medida_hoy
-  - sensor.meteocatoira_lluvia_hoy
-  - type: section
-    label: Mañana
-  - sensor.meteocatoira_maxima_manana
-  - sensor.meteocatoira_minima_manana
-  - sensor.meteocatoira_lluvia_manana
-  - sensor.meteocatoira_probabilidad_de_lluvia_manana
-  - type: section
-    label: Estación
-  - binary_sensor.meteocatoira_estacion_en_directo
-  - sensor.meteocatoira_ultima_lectura
-```
-
-> Los nombres exactos de las entidades pueden variar según el idioma de tu Home Assistant: búscalos en **Ajustes → Dispositivos y servicios → MeteoCatoira**.
+> Los nombres de las entidades dependen del idioma de tu Home Assistant: búscalos en **Ajustes → Dispositivos y servicios → MeteoCatoira**.
 
 ---
 

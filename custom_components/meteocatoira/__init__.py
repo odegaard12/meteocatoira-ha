@@ -12,7 +12,7 @@ from .const import DOMAIN, INTERVALO_SEG, MAX_EDAD_MIN
 from .logica import edad_al_leer, en_directo
 
 _LOGGER = logging.getLogger(__name__)
-PLATFORMS = ["sensor", "binary_sensor", "weather", "image"]
+PLATFORMS = ["sensor", "binary_sensor", "weather", "camera"]
 
 
 class Coordinador(DataUpdateCoordinator):
