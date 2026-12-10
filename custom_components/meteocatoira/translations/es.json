@@ -3,7 +3,7 @@
   "step": {
    "user": {
     "title": "MeteoCatoira",
-    "description": "Solo lectura, sin cuenta ni claves.",
+    "description": "Solo lectura, sin cuenta ni claves. La dirección ya viene puesta: pulsa Enviar.",
     "data": {
      "url": "Dirección de los datos"
     }
@@ -20,9 +20,10 @@
   "step": {
    "init": {
     "title": "Opciones",
-    "description": "Cada cuántos segundos se leen los datos (mínimo 60).",
+    "description": "Cada cuánto se leen los datos y cuánto tiempo sin lectura de la estación se tolera antes de marcar sus sensores como no disponibles.",
     "data": {
-     "intervalo": "Segundos entre lecturas"
+     "intervalo": "Segundos entre lecturas (60-3600)",
+     "max_edad_min": "Minutos sin lectura de la estación (5-720)"
     }
    }
   }

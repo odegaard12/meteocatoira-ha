@@ -3,26 +3,27 @@
   "step": {
    "user": {
     "title": "MeteoCatoira",
-    "description": "Solo lectura, sin cuenta ni claves.",
+    "description": "Read-only, no account or keys. The address is pre-filled: just submit.",
     "data": {
-     "url": "Dirección de los datos"
+     "url": "Data address"
     }
    }
   },
   "error": {
-   "no_conecta": "No se pudo leer esa dirección."
+   "no_conecta": "Could not read that address."
   },
   "abort": {
-   "already_configured": "Ya está añadida."
+   "already_configured": "Already added."
   }
  },
  "options": {
   "step": {
    "init": {
     "title": "Options",
-    "description": "Seconds between reads (minimum 60).",
+    "description": "How often to read the data, and how long the station may stay silent before its sensors are marked unavailable.",
     "data": {
-     "intervalo": "Seconds between reads"
+     "intervalo": "Seconds between reads (60-3600)",
+     "max_edad_min": "Minutes without a station reading (5-720)"
     }
    }
   }
