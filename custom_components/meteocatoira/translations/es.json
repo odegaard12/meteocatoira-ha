@@ -1,0 +1,30 @@
+{
+ "config": {
+  "step": {
+   "user": {
+    "title": "MeteoCatoira",
+    "description": "Solo lectura, sin cuenta ni claves.",
+    "data": {
+     "url": "Dirección de los datos"
+    }
+   }
+  },
+  "error": {
+   "no_conecta": "No se pudo leer esa dirección."
+  },
+  "abort": {
+   "already_configured": "Ya está añadida."
+  }
+ },
+ "options": {
+  "step": {
+   "init": {
+    "title": "Opciones",
+    "description": "Cada cuántos segundos se leen los datos (mínimo 60).",
+    "data": {
+     "intervalo": "Segundos entre lecturas"
+    }
+   }
+  }
+ }
+}
