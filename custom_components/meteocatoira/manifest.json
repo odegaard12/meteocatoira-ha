@@ -1,11 +1,11 @@
 {
   "domain": "meteocatoira",
   "name": "MeteoCatoira",
-  "version": "1.1.0",
-  "documentation": "https://github.com/odegaard12/meteocatoira-ha",
-  "issue_tracker": "https://github.com/odegaard12/meteocatoira-ha/issues",
+  "codeowners": ["@odegaard12"],
   "config_flow": true,
+  "documentation": "https://github.com/odegaard12/meteocatoira-ha",
   "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/odegaard12/meteocatoira-ha/issues",
   "requirements": [],
-  "codeowners": ["@odegaard12"]
+  "version": "1.1.1"
 }

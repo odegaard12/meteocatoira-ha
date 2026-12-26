@@ -12,6 +12,8 @@ Datos de la estación de MeteoCatoira (meteocatoira.es), con la previsión propi
 
 ## Instalar
 
+Necesita **Home Assistant 2024.12 o posterior**.
+
 ### Home Assistant 2026.11 o posterior (Marketplace)
 
 El Marketplace ya viene dentro de Home Assistant y sustituye a HACS.
