@@ -41,7 +41,7 @@ Todo cuelga de un único dispositivo, **MeteoCatoira**.
 
 ### Tarjeta de tiempo
 
-`weather.meteocatoira` funciona con la tarjeta de tiempo normal de Home Assistant: condición (soleado, nublado, lluvia, niebla, tormenta, noche despejada), temperatura, sensación, humedad, viento, racha, índice UV y la previsión de mañana.
+`weather.meteocatoira` funciona con la tarjeta de tiempo normal de Home Assistant: condición (soleado, nublado, lluvia, niebla, tormenta, noche despejada), temperatura, sensación, humedad, viento, racha, índice UV y la previsión de mañana (cielo, máxima, mínima y lluvia).
 
 ### Sensores
 
@@ -57,7 +57,7 @@ Todo cuelga de un único dispositivo, **MeteoCatoira**.
 | Índice UV | | |
 | Tendencia en 1 hora | °C | Cuánto ha subido o bajado en la última hora |
 | Máxima y Mínima **medidas** hoy | °C | Lo que ha medido la estación desde la medianoche |
-| Máxima, Mínima, Lluvia y Probabilidad de lluvia **mañana** | °C, mm, % | Previsión combinada de varios modelos |
+| Máxima, Mínima, Lluvia y Probabilidad de lluvia **mañana** | °C, mm, % | La misma previsión que enseña la web: VIKINGO, y si aún no ha salido, la combinada de varios modelos |
 | VIKINGO máxima, mínima y probabilidad de lluvia **previstas** | °C, % | El modelo propio de MeteoCatoira. Es la previsión de hoy hasta las 17:30 y la de mañana después; el atributo `dia` dice cuál |
 | **Última lectura** | fecha y hora | Diagnóstico: cuándo midió la estación por última vez |
 

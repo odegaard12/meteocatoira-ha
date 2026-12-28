@@ -33,6 +33,12 @@ def test_copia_en_cache_de_cloudflare():
     assert L.edad_al_leer({"edad_seg": 10}, None) == 10
 
 
+def test_cielo_de_manana():
+    assert L.condicion_manana("cloudy") == "partlycloudy"      # sol con nube
+    assert L.condicion_manana("cloud-rain") == "rainy"
+    assert L.condicion_manana(None) is None and L.condicion_manana("raro") is None and L.condicion_manana({}) is None
+
+
 def test_sin_edad_no_se_apaga():
     assert L.edad_al_leer({}) is None and L.en_directo(None, MAX)
     assert L.edad_al_leer({"edad_seg": "x"}) is None

@@ -3,6 +3,15 @@
 # cielo de la web -> condición de Home Assistant
 _CIELO = {"tormenta": "lightning-rainy", "lluvia": "rainy", "niebla": "fog", "nubes": "cloudy"}
 
+# icono de mañana en la web -> condición de Home Assistant
+_MANANA = {"sun": "sunny", "cloudy": "partlycloudy", "cloud": "cloudy",
+           "cloud-rain": "rainy", "cloud-lightning": "lightning-rainy"}
+
+
+def condicion_manana(icono):
+    """None si la web no manda el icono o manda uno que no conocemos."""
+    return _MANANA.get(icono) if isinstance(icono, str) else None
+
 
 def condicion(cielo, noche):
     if cielo == "despejado":

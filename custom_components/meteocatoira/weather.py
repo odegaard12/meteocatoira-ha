@@ -6,7 +6,7 @@ from homeassistant.util import dt as dt_util
 
 from .const import DOMAIN
 from .entidad import Base
-from .logica import condicion, valor
+from .logica import condicion, condicion_manana, valor
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
@@ -65,11 +65,12 @@ class Tiempo(Base, WeatherEntity):
         return self._v("uv")
 
     async def async_forecast_daily(self):
-        """Solo mañana: es lo que la estación publica (máxima, mínima y lluvia)."""
+        """Solo mañana: es lo que la estación publica (cielo, máxima, mínima y lluvia)."""
         m = (self.coordinator.data or {}).get("manana") or {}
         if valor(m, ("max",)) is None and valor(m, ("min",)) is None:
             return None
         manana = (dt_util.now() + timedelta(days=1)).replace(hour=12, minute=0, second=0, microsecond=0)
-        return [Forecast(datetime=manana.isoformat(), native_temperature=valor(m, ("max",)),
+        return [Forecast(datetime=manana.isoformat(), condition=condicion_manana(m.get("cielo")),
+                         native_temperature=valor(m, ("max",)),
                          native_templow=valor(m, ("min",)), native_precipitation=valor(m, ("mm",)),
                          precipitation_probability=valor(m, ("lluvia_pct",)))]
