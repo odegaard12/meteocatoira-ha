@@ -244,7 +244,7 @@ automation:
 
 ## Fuentes de los datos
 
-Las medidas son de la estación MeteoCatoira. La previsión VIKINGO es obra de MeteoCatoira a partir de modelos abiertos, uno de ellos de MeteoGalicia. Fuente de los datos: [Xunta de Galicia](https://abertos.xunta.gal "Abert@s: Portal Open Data de la Xunta de Galicia"). Se publica bajo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). La Xunta no participa en este proyecto, ni lo patrocina ni lo apoya.
+Las medidas son de la estación MeteoCatoira. La previsión VIKINGO es obra de MeteoCatoira a partir de modelos abiertos, uno de ellos de MeteoGalicia. Fuente de los datos: [Xunta de Galicia](https://abertos.xunta.gal "Abert@s: Portal Open Data de la Xunta de Galicia"), Consellería de Medio Ambiente e Cambio Climático (MeteoGalicia). Se publica bajo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). La Xunta no participa en este proyecto, ni lo patrocina ni lo apoya.
 
 ## Licencia
 

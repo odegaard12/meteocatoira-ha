@@ -16,7 +16,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
 class Tiempo(Base, WeatherEntity):
     """La tarjeta de tiempo de siempre de Home Assistant, con la estación de Catoira."""
     _attr_name = None   # toma el nombre del dispositivo: «MeteoCatoira»
-    _attr_attribution = "Fuente de los datos: MeteoCatoira y Xunta de Galicia (MeteoGalicia). Previsión VIKINGO: CC BY-SA 4.0"
+    _attr_attribution = "Fuente de los datos: MeteoCatoira y Xunta de Galicia, Consellería de Medio Ambiente e Cambio Climático (MeteoGalicia). Previsión VIKINGO: CC BY-SA 4.0"
     _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_native_wind_speed_unit = UnitOfSpeed.KILOMETERS_PER_HOUR
     _attr_native_precipitation_unit = UnitOfPrecipitationDepth.MILLIMETERS
