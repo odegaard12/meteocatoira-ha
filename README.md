@@ -242,6 +242,10 @@ automation:
 - Para abrir un problema: [Issues](https://github.com/odegaard12/meteocatoira-ha/issues). Incluye la versión de Home Assistant y lo que aparece en **Ajustes → Sistema → Registros** al filtrar por `meteocatoira`.
 - La previsión que publica la estación es solo para **mañana**. Si necesitas varios días, combina esta tarjeta con otra fuente de previsión.
 
+## Fuentes de los datos
+
+Las medidas son de la estación MeteoCatoira. La previsión VIKINGO es obra de MeteoCatoira a partir de modelos abiertos, uno de ellos de MeteoGalicia. Fuente de los datos: [Xunta de Galicia](https://abertos.xunta.gal "Abert@s: Portal Open Data de la Xunta de Galicia"). Se publica bajo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). La Xunta no participa en este proyecto, ni lo patrocina ni lo apoya.
+
 ## Licencia
 
 MIT. Los datos pertenecen a MeteoCatoira (meteocatoira.es); su uso en tu casa es libre, pero si los publicas en otro sitio, cita la fuente.
